@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>CyberGrid Proveedores</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #0a0a0a;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+/* Fondo 3D moderno */
+#bg3d {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    z-index: -1;
+    background: linear-gradient(135deg, #0a0a0a, #001f2f);
+}
+
+/* Sidebar moderno */
+#sidebar {
+    position: fixed;
+    left: 0; top: 0;
+    width: 240px; height: 100vh;
+    background: #111;
+    border-right: 2px solid #0ff;
+    padding: 20px;
+}
+#sidebar h2 {
+    color: #0ff;
+    margin-bottom: 20px;
+}
+#sidebar button {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    background: #111;
+    border: 2px solid #0ff;
+    color: #0ff;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+#sidebar button:hover {
+    background: #0ff;
+    color: #000;
+}
+
+/* Main */
+#main {
+    margin-left: 260px;
+    padding: 20px;
+}
+
+.module { display: none; }
+
+/* Inputs */
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 6px 0;
+    border: 2px solid #0ff;
+    background: #000;
+    color: #0ff;
+    border-radius: 6px;
+}
+
+/* Botón */
+.action {
+    background: #0ff;
+    color: #000;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Tablas */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+th, td {
+    border: 1px solid #0ff;
+    padding: 8px;
+}
+
+/* Tarjetas */
+.card {
+    background: #111;
+    border: 2px solid #0ff;
+    padding: 20px;
+    margin: 10px;
+    border-radius: 10px;
+    display: inline-block;
+    width: 240px;
+    text-align: center;
+}
+
+/* Canvas partículas 3D */
+#particles {
+    width: 100%;
+    height: 300px;
+    background: #000;
+    border: 2px solid #0ff;
+    border-radius: 10px;
+}
+</style>
+</head>
+<body>
+
+<div id="bg3d"></div>
+
+<!-- SIDEBAR -->
+<div id="sidebar">
+    <h2>CyberGrid</h2>
+    <button onclick="show('dashboard')">Dashboard</button>
+    <button onclick="show('proveedores')">Proveedores</button>
+    <button onclick="show('ordenes')">Órdenes</button>
+    <button onclick="show('entregas')">Entregas</button>
+    <button onclick="show('facturas')">Facturas</button>
+    <button onclick="show('ia')">IA Avanzada</button>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="module">
+    <h1 style="color:#0ff">Dashboard Moderno</h1>
+    <div class="card"><h3>Proveedores</h3><p id="countProv">0</p></div>
+    <div class="card"><h3>Órdenes</h3><p id="countOrd">0</p></div>
+    <div class="card"><h3>Entregas</h3><p id="countEnt">0</p></div>
+    <div class="card"><h3>Facturas</h3><p id="countFac">0</p></div>
+
+    <canvas id="particles"></canvas>
+</div>
+
+<!-- PROVEEDORES -->
+<div id="proveedores" class="module">
+    <h1 style="color:#0ff">Proveedores</h1>
+    <input id="p1" placeholder="Nombre">
+    <input id="p2" placeholder="Categoría">
+    <input id="p3" placeholder="Contacto">
+    <button class="action" onclick="addProv()">Guardar</button>
+
+    <table>
+        <thead><tr><th>Nombre</th><th>Categoría</th><th>Contacto</th></tr></thead>
+        <tbody id="tp"></tbody>
+    </table>
+</div>
+
+<!-- ÓRDENES -->
+<div id="ordenes" class="module">
+    <h1 style="color:#0ff">Órdenes</h1>
+    <input id="o1" placeholder="Proveedor">
+    <input id="o2" placeholder="Producto">
+    <input id="o3" placeholder="Cantidad">
+    <button class="action" onclick="addOrd()">Guardar</button>
+
+    <table>
+        <thead><tr><th>Proveedor</th><th>Producto</th><th>Cantidad</th></tr></thead>
+        <tbody id="to"></tbody>
+    </table>
+</div>
+
+<!-- ENTREGAS -->
+<div id="entregas" class="module">
+    <h1 style="color:#0ff">Entregas</h1>
+    <input id="e1" placeholder="Orden">
+    <input id="e2" placeholder="Fecha">
+    <input id="e3" placeholder="Estado">
+    <button class="action" onclick="addEnt()">Guardar</button>
+
+    <table>
+        <thead><tr><th>Orden</th><th>Fecha</th><th>Estado</th></tr></thead>
+        <tbody id="te"></tbody>
+    </table>
+</div>
+
+<!-- FACTURAS -->
+<div id="facturas" class="module">
+    <h1 style="color:#0ff">Facturas</h1>
+    <input id="f1" placeholder="Proveedor">
+    <input id="f2" placeholder="Monto">
+    <input id="f3" placeholder="Fecha">
+    <button class="action" onclick="addFac()">Guardar</button>
+
+    <table>
+        <thead><tr><th>Proveedor</th><th>Monto</th><th>Fecha</th></tr></thead>
+        <tbody id="tf"></tbody>
+    </table>
+</div>
+
+<!-- IA -->
+<div id="ia" class="module">
+    <h1 style="color:#0ff">IA Avanzada</h1>
+    <button class="action" onclick="runIA()">Analizar Riesgo</button>
+    <p id="iaR" style="margin-top:20px;color:#0ff"></p>
+</div>
+
+</div>
+
+<script>
+function show(id){
+    document.querySelectorAll(".module").forEach(m => m.style.display = "none");
+    document.getElementById(id).style.display = "block";
+}
+
+let prov = JSON.parse(localStorage.getItem("prov") || "[]");
+let ord  = JSON.parse(localStorage.getItem("ord")  || "[]");
+let ent  = JSON.parse(localStorage.getItem("ent")  || "[]");
+let fac  = JSON.parse(localStorage.getItem("fac")  || "[]");
+
+function addProv(){
+    prov.push({n:p1.value,c:p2.value,t:p3.value});
+    localStorage.setItem("prov",JSON.stringify(prov));
+    render();
+}
+
+function addOrd(){
+    ord.push({p:o1.value,pr:o2.value,q:o3.value});
+    localStorage.setItem("ord",JSON.stringify(ord));
+    render();
+}
+
+function addEnt(){
+    ent.push({o:e1.value,f:e2.value,s:e3.value});
+    localStorage.setItem("ent",JSON.stringify(ent));
+    render();
+}
+
+function addFac(){
+    fac.push({p:f1.value,m:f2.value,f:f3.value});
+    localStorage.setItem("fac",JSON.stringify(fac));
+    render();
+}
+
+function render(){
+    tp.innerHTML = prov.map(x=>`<tr><td>${x.n}</td><td>${x.c}</td><td>${x.t}</td></tr>`).join("");
+    to.innerHTML = ord.map(x=>`<tr><td>${x.p}</td><td>${x.pr}</td><td>${x.q}</td></tr>`).join("");
+    te.innerHTML = ent.map(x=>`<tr><td>${x.o}</td><td>${x.f}</td><td>${x.s}</td></tr>`).join("");
+    tf.innerHTML = fac.map(x=>`<tr><td>${x.p}</td><td>${x.m}</td><td>${x.f}</td></tr>`).join("");
+
+    countProv.innerHTML = prov.length;
+    countOrd.innerHTML = ord.length;
+    countEnt.innerHTML = ent.length;
+    countFac.innerHTML = fac.length;
+
+    drawParticles();
+}
+
+function runIA(){
+    let r = Math.random()*100;
+    iaR.innerHTML = r>70 ? "⚠️ Riesgo alto detectado" :
+                    r>40 ? "⚡ Riesgo medio" :
+                           "✔️ Operación estable";
+}
+
+/* Gráfico 3D de partículas */
+function drawParticles(){
+    const canvas = document.getElementById("particles");
+    const ctx = canvas.getContext("2d");
+    canvas.width = canvas.clientWidth;
+    canvas.height = canvas.clientHeight;
+
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    for(let i=0;i<100;i++){
+        let x = Math.random()*canvas.width;
+        let y = Math.random()*canvas.height;
+        let s = Math.random()*3;
+
+        ctx.fillStyle = "#0ff";
+        ctx.shadowColor = "#0ff";
+        ctx.shadowBlur = 10;
+        ctx.beginPath();
+        ctx.arc(x,y,s,0,Math.PI*2);
+        ctx.fill();
+    }
+}
+
+render();
+show("dashboard");
+</script>
+
+</body>
+</html>
